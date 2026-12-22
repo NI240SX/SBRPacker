@@ -195,9 +195,9 @@ public class SBR {
 		return fis.read() << 8 | fis.read();
 	}
 
-	public static void compile(File dir, String name) throws FileNotFoundException, IOException {
-		var SBR = new SBR(Hash.findVLT(dir.getName()));
-		var stream = new FileOutputStream(new File(dir.getParent() + File.separator + name + ".sbs"));
+	public static void compile(File inputDIr, String outputNoExt) throws FileNotFoundException, IOException {
+		var SBR = new SBR(Hash.findVLT(inputDIr.getName()));
+		var stream = new FileOutputStream(new File(outputNoExt + ".sbs"));
 		int inStream = 16;
 		stream.write(0x53);
 		stream.write(0x42);
@@ -205,7 +205,7 @@ public class SBR {
 		stream.write(0x53); //SBKS
 		stream.write(new byte[12]);
 		
-		for (var f : dir.listFiles()) if (f.getName().endsWith(".snr")) {
+		for (var f : inputDIr.listFiles()) if (f.getName().endsWith(".snr")) {
 			var fis = new FileInputStream(f);
 			int snrHeader = getNextIntBE(fis); //0x414AC44
 			if ((snrHeader >>> 24) != 0x04) {
@@ -277,7 +277,7 @@ public class SBR {
 		}
 		stream.close();
 		
-		var sbr = new FileOutputStream(new File(dir.getParent() + File.separator + name + ".sbr"));
+		var sbr = new FileOutputStream(new File(outputNoExt + ".sbr"));
 		sbr.write(SBR.save());
 		sbr.close();
 	}
@@ -348,6 +348,7 @@ public class SBR {
 		for (var e : this.entries) {
 			try {
 				var exptFile = new File(folder + File.separator + Hash.getVLT(e.id) + ".snr");
+				exptFile.getParentFile().mkdirs();
 				exportEntry(stream, e, exptFile);
 			} catch (Exception ex) {
 				System.out.println("Error reading entry %s at %d".formatted(Hash.getVLT(e.id), stream.getFilePointer()));

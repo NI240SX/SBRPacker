@@ -133,7 +133,8 @@ public class SBREditorCLI {
 	//					l = l.substring(dst.length()+1);
 				}
 			} else {
-				dst = src.replace(src.split(File.separator)[src.split(File.separator).length-1], "");
+//				dst = src.replace(src.split(File.separator)[src.split(File.separator).length-1], "");
+				dst = src.substring(0, src.lastIndexOf(File.separator));
 			}
 			
 			src = resolveRelativePath(src);
@@ -162,7 +163,7 @@ public class SBREditorCLI {
 				e.printStackTrace();
 			}
 			
-		}catch (ArrayIndexOutOfBoundsException | StringIndexOutOfBoundsException e) {System.out.println("Invalid command syntax : decompile <BIN source> [glTF/OBJ/Z3D output]");}
+		}catch (ArrayIndexOutOfBoundsException | StringIndexOutOfBoundsException e) {System.out.println("Invalid command syntax : decompile <SBR input> [output folder]");}
 	}
 
 	private static void compile(String l) {
@@ -195,7 +196,7 @@ public class SBREditorCLI {
 				dst = src + "";
 			}
 			
-			dst = dst.replace(dst.split("\\.")[dst.split("\\.").length-1], ""); //remove extension
+			dst = dst.replace("."+dst.split("\\.")[dst.split("\\.").length-1], ""); //remove extension
 			src = resolveRelativePath(src);
 			dst = resolveRelativePath(dst);
 			sanitizeFolderEnd(src);
@@ -215,12 +216,12 @@ public class SBREditorCLI {
 				e.printStackTrace();
 			}
 			
-		} catch (ArrayIndexOutOfBoundsException | StringIndexOutOfBoundsException e) {System.out.println("Invalid command syntax : compile <OBJ/Z3D source> <BIN output>");}
+		} catch (ArrayIndexOutOfBoundsException | StringIndexOutOfBoundsException e) {System.out.println("Invalid command syntax : compile <input folder> [SBR output]");}
 	}
 
 	public static void showHelp() {
 		System.out.printf("""
-				 ===   SBR Editor v1.0 by needeka   ===
+				 ===   SBR Editor v1.0.1 by needeka   ===
 				
 				Supported files:
 					EA SBR+SBS sound streams
